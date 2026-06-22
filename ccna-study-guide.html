@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCNA Field Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg: #0E0F12;
+    --bg2: #151720;
+    --bg3: #1C1F2E;
+    --border: #2A2D3E;
+    --accent: #4F9EFF;
+    --accent2: #7F77DD;
+    --green: #2DD4A0;
+    --yellow: #F5C542;
+    --red: #FF5E5E;
+    --text: #E8EAF0;
+    --text2: #8B91A8;
+    --text3: #5A5F75;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 100;
+  }
+
+  .sidebar-logo {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    background: rgba(79,158,255,0.1);
+    border: 1px solid rgba(79,158,255,0.2);
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 8px;
+  }
+
+  .sidebar-logo h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .sidebar-logo p {
+    font-size: 12px;
+    color: var(--text2);
+    margin-top: 4px;
+  }
+
+  .sidebar-nav { padding: 12px 0; flex: 1; }
+
+  .nav-section {
+    padding: 8px 20px 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    text-transform: uppercase;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 20px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--text2);
+    border-left: 2px solid transparent;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .nav-item:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(79,158,255,0.07); }
+
+  .nav-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  .nav-item.active .nav-dot { background: var(--accent); }
+
+  .progress-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .progress-label {
+    font-size: 11px;
+    color: var(--text3);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 2px;
+    transition: width 0.4s;
+  }
+
+  /* MAIN CONTENT */
+  .main {
+    margin-left: 260px;
+    flex: 1;
+    min-height: 100vh;
+  }
+
+  .topic-panel {
+    display: none;
+    padding: 40px 48px;
+    max-width: 900px;
+  }
+
+  .topic-panel.active { display: block; }
+
+  .topic-eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .topic-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .topic-subtitle {
+    font-size: 15px;
+    color: var(--text2);
+    line-height: 1.6;
+    margin-bottom: 32px;
+    max-width: 640px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title::before {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  /* CONCEPT BOX */
+  .concept {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .concept strong { color: var(--accent); font-weight: 600; }
+  .concept .analogy { color: var(--green); font-style: italic; }
+
+  /* CODE BLOCKS */
+  .code-block {
+    background: #0A0B0F;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.8;
+    color: #A8B2C8;
+    overflow-x: auto;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .code-block .cmd { color: #4F9EFF; }
+  .code-block .comment { color: #4A5060; }
+  .code-block .val { color: #2DD4A0; }
+  .code-block .prompt { color: #F5C542; }
+
+  .code-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px 4px 0 0;
+    padding: 4px 12px;
+    display: inline-block;
+    margin-bottom: -1px;
+    position: relative;
+  }
+
+  /* TABLE */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .data-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text3);
+    text-transform: uppercase;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(42,45,62,0.5);
+    color: var(--text2);
+    font-family: var(--mono);
+    font-size: 12px;
+    vertical-align: top;
+  }
+
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .data-table td:first-child { color: var(--accent); font-weight: 500; }
+
+  /* SUBNET VISUALIZER */
+  .subnet-vis {
+    background: var(--bg3);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 12px;
+  }
+
+  .subnet-controls {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .subnet-controls label {
+    font-size: 12px;
+    color: var(--text2);
+    margin-right: 6px;
+  }
+
+  .subnet-controls input[type=number] {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    padding: 6px 10px;
+    width: 80px;
+  }
+
+  .subnet-controls select {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+
+  .sn-line { overflow-x: auto; }
+
+  .sn-answer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px,1fr));
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .sn-cell {
+    background: var(--bg2);
+    border-radius: 6px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+  }
+
+  .sn-cell.hl { border-color: var(--accent); background: rgba(79,158,255,0.08); }
+  .sn-cell .cl { font-size: 11px; color: var(--text3); margin-bottom: 3px; }
+  .sn-cell .cv { font-family: var(--mono); font-size: 14px; color: var(--text); font-weight: 500; }
+  .sn-cell.hl .cv { color: var(--accent); }
+
+  /* PACKET JOURNEY */
+  .packet-step {
+    display: flex;
+    gap: 16px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    align-items: flex-start;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  .packet-step:hover { border-color: var(--accent2); }
+  .packet-step.active { border-color: var(--accent); background: rgba(79,158,255,0.06); }
+
+  .step-badge {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text2);
+    flex-shrink: 0;
+  }
+
+  .packet-step.active .step-badge {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .step-content .step-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .step-content .step-body {
+    font-size: 13px;
+    color: var(--text2);
+    line-height: 1.6;
+    display: none;
+  }
+
+  .packet-step.active .step-body { display: block; }
+
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-right: 4px;
+    font-weight: 500;
+  }
+
+  .tag-l2 { background: rgba(127,119,221,0.2); color: var(--accent2); }
+  .tag-l3 { background: rgba(79,158,255,0.15); color: var(--accent); }
+  .tag-green { background: rgba(45,212,160,0.15); color: var(--green); }
+
+  /* VLAN BUILDER */
+  .vlan-builder {
+    background: var(--bg3);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 12px;
+  }
+
+  .vlan-port-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .vlan-port {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+    min-width: 70px;
+  }
+
+  .vlan-port:hover { border-color: var(--accent2); }
+  .vlan-port.v10 { border-color: #4F9EFF; background: rgba(79,158,255,0.1); color: var(--accent); }
+  .vlan-port.v20 { border-color: #2DD4A0; background: rgba(45,212,160,0.1); color: var(--green); }
+  .vlan-port.trunk { border-color: var(--yellow); background: rgba(245,197,66,0.1); color: var(--yellow); }
+
+  .vlan-legend {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .vlan-legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--text2);
+  }
+
+  .legend-dot {
+    width: 10px; height: 10px; border-radius: 2px;
+  }
+
+  /* ACL BUILDER */
+  .acl-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .acl-row select, .acl-row input {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+
+  .acl-row select { min-width: 100px; }
+  .acl-row input { min-width: 140px; }
+
+  .acl-output {
+    background: #0A0B0F;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: #4F9EFF;
+    margin-top: 12px;
+    min-height: 48px;
+  }
+
+  /* QUIZ */
+  .quiz-wrap { margin-bottom: 20px; }
+  .quiz-q-text {
+    font-size: 15px;
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+
+  .quiz-option {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text2);
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .quiz-option:hover { border-color: var(--accent2); color: var(--text); }
+  .quiz-option.correct { border-color: var(--green); background: rgba(45,212,160,0.08); color: var(--green); }
+  .quiz-option.wrong { border-color: var(--red); background: rgba(255,94,94,0.08); color: var(--red); }
+
+  .quiz-feedback {
+    font-size: 13px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(45,212,160,0.1); color: var(--green); border: 1px solid rgba(45,212,160,0.2); }
+  .quiz-feedback.bad { background: rgba(255,94,94,0.1); color: var(--red); border: 1px solid rgba(255,94,94,0.2); }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #3d8fff; }
+  .btn-ghost { background: transparent; color: var(--text2); border: 1px solid var(--border); }
+  .btn-ghost:hover { color: var(--text); border-color: var(--accent2); }
+
+  /* OSI LAYERS */
+  .osi-layer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .osi-layer:hover { border-color: var(--accent2); }
+
+  .osi-num {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 700;
+    min-width: 32px;
+  }
+
+  .osi-name { font-size: 15px; font-weight: 600; color: var(--text); }
+  .osi-desc { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .osi-pdus { font-family: var(--mono); font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .osi-detail { display: none; margin-top: 8px; font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .osi-layer.open .osi-detail { display: block; }
+
+  /* OSPF STATES */
+  .ospf-state {
+    display: flex; align-items: center; gap: 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+
+  .ospf-node {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text2);
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  .ospf-node.done { border-color: var(--green); color: var(--green); background: rgba(45,212,160,0.07); }
+  .ospf-node.active-state { border-color: var(--accent); color: var(--accent); background: rgba(79,158,255,0.08); }
+
+  .ospf-arrow {
+    color: var(--text3);
+    font-size: 16px;
+    padding: 0 6px;
+    flex-shrink: 0;
+  }
+
+  /* HIGHLIGHT */
+  .highlight-box {
+    border-left: 3px solid var(--yellow);
+    background: rgba(245,197,66,0.06);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .highlight-box strong { color: var(--yellow); }
+
+  .tip-box {
+    border-left: 3px solid var(--green);
+    background: rgba(45,212,160,0.06);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .tip-box strong { color: var(--green); }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+  @media (max-width: 700px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .topic-panel { padding: 24px 20px; }
+    .sidebar { width: 220px; min-width: 220px; }
+    .main { margin-left: 220px; }
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 28px 0;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    margin-top: 24px;
+  }
+
+  h3:first-child { margin-top: 0; }
+
+  p { font-size: 14px; color: var(--text2); line-height: 1.7; margin-bottom: 12px; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge">CCNA 200-301</div>
+    <h1>Field Guide</h1>
+    <p>Practical, no-fluff</p>
+  </div>
+  <div class="sidebar-nav">
+    <div class="nav-section">Foundations</div>
+    <a class="nav-item active" onclick="showTopic('osi')"><span class="nav-dot"></span>OSI & TCP/IP Models</a>
+    <a class="nav-item" onclick="showTopic('subnetting')"><span class="nav-dot"></span>Subnetting</a>
+    <a class="nav-item" onclick="showTopic('packets')"><span class="nav-dot"></span>How Packets Move</a>
+    <div class="nav-section">Switching</div>
+    <a class="nav-item" onclick="showTopic('vlans')"><span class="nav-dot"></span>VLANs & Trunking</a>
+    <a class="nav-item" onclick="showTopic('stp')"><span class="nav-dot"></span>Spanning Tree (STP)</a>
+    <div class="nav-section">Routing</div>
+    <a class="nav-item" onclick="showTopic('routing')"><span class="nav-dot"></span>Static Routing</a>
+    <a class="nav-item" onclick="showTopic('ospf')"><span class="nav-dot"></span>OSPF</a>
+    <div class="nav-section">Security & Services</div>
+    <a class="nav-item" onclick="showTopic('acl')"><span class="nav-dot"></span>ACLs</a>
+    <a class="nav-item" onclick="showTopic('nat')"><span class="nav-dot"></span>NAT & PAT</a>
+    <a class="nav-item" onclick="showTopic('dhcp')"><span class="nav-dot"></span>DHCP & DNS</a>
+    <div class="nav-section">The Lab</div>
+    <a class="nav-item" onclick="showTopic('lab')"><span class="nav-dot"></span>The One Lab</a>
+  </div>
+  <div class="progress-footer">
+    <div class="progress-label"><span>Progress</span><span id="prog-pct">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ===== OSI ===== -->
+<section class="topic-panel active" id="topic-osi">
+  <div class="topic-eyebrow">TOPIC 01 — FOUNDATION</div>
+  <h2 class="topic-title">OSI & TCP/IP Models</h2>
+  <p class="topic-subtitle">The OSI model is a 7-layer framework that explains how data travels from one device to another. You don't memorize it — you use it to diagnose problems.</p>
+
+  <div class="card">
+    <div class="card-title">OSI Model — click any layer</div>
+    <div id="osi-layers"></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">TCP/IP vs OSI</div>
+      <table class="data-table">
+        <tr><th>TCP/IP Layer</th><th>OSI Equivalent</th><th>Example</th></tr>
+        <tr><td>Application</td><td>5, 6, 7</td><td>HTTP, DNS, FTP</td></tr>
+        <tr><td>Transport</td><td>4</td><td>TCP, UDP</td></tr>
+        <tr><td>Internet</td><td>3</td><td>IP, ICMP</td></tr>
+        <tr><td>Network Access</td><td>1, 2</td><td>Ethernet, Wi-Fi</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">Key protocols by layer</div>
+      <table class="data-table">
+        <tr><th>Layer</th><th>Protocol</th><th>Port</th></tr>
+        <tr><td>L7</td><td>HTTP / HTTPS</td><td>80 / 443</td></tr>
+        <tr><td>L7</td><td>DNS</td><td>53</td></tr>
+        <tr><td>L7</td><td>DHCP</td><td>67/68</td></tr>
+        <tr><td>L7</td><td>SSH / Telnet</td><td>22 / 23</td></tr>
+        <tr><td>L4</td><td>TCP</td><td>reliable</td></tr>
+        <tr><td>L4</td><td>UDP</td><td>fast</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="highlight-box"><strong>Exam tip:</strong> When troubleshooting, always start at Layer 1 (is the cable plugged in?) and work up. This is called "bottom-up troubleshooting."</div>
+
+  <div class="card">
+    <div class="card-title">Quick quiz</div>
+    <div id="quiz-osi"></div>
+  </div>
+</section>
+
+<!-- ===== SUBNETTING ===== -->
+<section class="topic-panel" id="topic-subnetting">
+  <div class="topic-eyebrow">TOPIC 02 — CRITICAL</div>
+  <h2 class="topic-title">Subnetting</h2>
+  <p class="topic-subtitle">The one skill that separates people who understand networking from those who don't. Master this first, everything else becomes easier.</p>
+
+  <div class="card">
+    <div class="card-title">The magic number rule</div>
+    <div class="concept">
+      <strong>256 − last mask octet = block size.</strong> The block size tells you how big each subnet is. You count up from 0 in steps of that block size. Your IP falls between two of those numbers — the lower is your network address, the upper minus 1 is your broadcast.
+    </div>
+    <table class="data-table">
+      <tr><th>Prefix</th><th>Last mask octet</th><th>Block size</th><th>Usable hosts</th><th>Subnets in /24</th></tr>
+      <tr><td>/25</td><td>128</td><td>128</td><td>126</td><td>2</td></tr>
+      <tr><td>/26</td><td>192</td><td>64</td><td>62</td><td>4</td></tr>
+      <tr><td>/27</td><td>224</td><td>32</td><td>30</td><td>8</td></tr>
+      <tr><td>/28</td><td>240</td><td>16</td><td>14</td><td>16</td></tr>
+      <tr><td>/29</td><td>248</td><td>8</td><td>6</td><td>32</td></tr>
+      <tr><td>/30</td><td>252</td><td>4</td><td>2</td><td>64</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Live subnet visualizer — type any last octet</div>
+    <div class="subnet-vis">
+      <div class="subnet-controls">
+        <div><label>Last octet of IP</label><input type="number" id="sn-ip" min="0" max="255" value="77" oninput="drawSubnet()"></div>
+        <div><label>Prefix</label>
+          <select id="sn-prefix" onchange="drawSubnet()">
+            <option value="25">/25</option>
+            <option value="26" selected>/26</option>
+            <option value="27">/27</option>
+            <option value="28">/28</option>
+            <option value="29">/29</option>
+            <option value="30">/30</option>
+          </select>
+        </div>
+      </div>
+      <div class="sn-line"><svg id="sn-svg" viewBox="0 0 640 100" style="width:100%;max-width:640px"></svg></div>
+      <div class="sn-answer" id="sn-answer"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Quick quiz</div>
+    <div id="quiz-subnet"></div>
+  </div>
+</section>
+
+<!-- ===== PACKETS ===== -->
+<section class="topic-panel" id="topic-packets">
+  <div class="topic-eyebrow">TOPIC 03 — CORE CONCEPT</div>
+  <h2 class="topic-title">How Packets Move</h2>
+  <p class="topic-subtitle">This one mental model explains 40% of CCNA exam questions. When PC-A sends to PC-B on a different network, what happens at each step?</p>
+
+  <div class="card">
+    <div class="card-title">The journey — click each step</div>
+    <div id="packet-steps"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The key rule you must remember</div>
+    <div class="concept">
+      <strong>Destination IP never changes</strong> — it always points to the final destination.<br><br>
+      <strong>Destination MAC changes at every hop</strong> — it always points to the <em>next device</em>, not the final one.<br><br>
+      <span class="analogy">Think of it like shipping a package. The shipping label (IP) always says the final address. But the truck carrying it (MAC) changes at each distribution center.</span>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">ARP — when does it fire?</div>
+      <div class="concept" style="font-size:13px">
+        ARP fires when a device knows the IP address but not the MAC address. It broadcasts <strong>"who has IP x.x.x.x?"</strong> and the owner replies with its MAC. The result is stored in the ARP table.<br><br>
+        Check it: <code style="color:var(--accent);font-family:var(--mono)">show arp</code>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">Switch vs Router job</div>
+      <table class="data-table">
+        <tr><th>Device</th><th>Works at</th><th>Uses</th><th>Job</th></tr>
+        <tr><td>Switch</td><td>Layer 2</td><td>MAC addr</td><td>Forward within same network</td></tr>
+        <tr><td>Router</td><td>Layer 3</td><td>IP addr</td><td>Forward between networks</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Quick quiz</div>
+    <div id="quiz-packets"></div>
+  </div>
+</section>
+
+<!-- ===== VLANS ===== -->
+<section class="topic-panel" id="topic-vlans">
+  <div class="topic-eyebrow">TOPIC 04 — SWITCHING</div>
+  <h2 class="topic-title">VLANs & Trunking</h2>
+  <p class="topic-subtitle">A VLAN splits one physical switch into multiple logical switches. Devices in different VLANs can't talk to each other without a router.</p>
+
+  <div class="card">
+    <div class="card-title">The concept</div>
+    <div class="concept">
+      <strong>VLAN = virtual broadcast domain.</strong> Without VLANs, every device on a switch can see every broadcast. VLANs stop that. A port is either an <strong>access port</strong> (carries one VLAN, connects to end devices) or a <strong>trunk port</strong> (carries multiple VLANs, connects to other switches or routers).<br><br>
+      <span class="analogy">Think of it as apartment buildings. VLAN 10 is floor 1, VLAN 20 is floor 2. The elevator (trunk) connects the floors, but residents only live on one floor.</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Interactive switch — click a port to assign it</div>
+    <div class="vlan-builder">
+      <div class="vlan-legend">
+        <div class="vlan-legend-item"><div class="legend-dot" style="background:#4F9EFF"></div>VLAN 10 — Sales</div>
+        <div class="vlan-legend-item"><div class="legend-dot" style="background:#2DD4A0"></div>VLAN 20 — Engineering</div>
+        <div class="vlan-legend-item"><div class="legend-dot" style="background:#F5C542"></div>Trunk port</div>
+        <div class="vlan-legend-item"><div class="legend-dot" style="background:#2A2D3E"></div>Unassigned</div>
+      </div>
+      <div class="vlan-port-row" id="vlan-ports"></div>
+      <div id="vlan-commands" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Essential commands</div>
+    <div class="code-label">Switch# config</div>
+    <div class="code-block">
+<span class="comment">! Create a VLAN</span>
+<span class="prompt">SW1(config)#</span> <span class="cmd">vlan</span> <span class="val">10</span>
+<span class="prompt">SW1(config-vlan)#</span> <span class="cmd">name</span> <span class="val">SALES</span>
+
+<span class="comment">! Assign port to VLAN (access port)</span>
+<span class="prompt">SW1(config)#</span> <span class="cmd">interface</span> <span class="val">fa0/1</span>
+<span class="prompt">SW1(config-if)#</span> <span class="cmd">switchport mode access</span>
+<span class="prompt">SW1(config-if)#</span> <span class="cmd">switchport access vlan</span> <span class="val">10</span>
+
+<span class="comment">! Configure trunk port</span>
+<span class="prompt">SW1(config)#</span> <span class="cmd">interface</span> <span class="val">gi0/1</span>
+<span class="prompt">SW1(config-if)#</span> <span class="cmd">switchport mode trunk</span>
+
+<span class="comment">! Verify</span>
+<span class="prompt">SW1#</span> <span class="cmd">show vlan brief</span>
+<span class="prompt">SW1#</span> <span class="cmd">show interfaces trunk</span>
+    </div>
+
+    <div class="code-label">Router-on-a-stick (inter-VLAN routing)</div>
+    <div class="code-block">
+<span class="comment">! Create sub-interfaces for each VLAN</span>
+<span class="prompt">R1(config)#</span> <span class="cmd">interface</span> <span class="val">gi0/0.10</span>
+<span class="prompt">R1(config-subif)#</span> <span class="cmd">encapsulation dot1Q</span> <span class="val">10</span>
+<span class="prompt">R1(config-subif)#</span> <span class="cmd">ip address</span> <span class="val">192.168.10.1 255.255.255.0</span>
+
+<span class="prompt">R1(config)#</span> <span class="cmd">interface</span> <span class="val">gi0/0.20</span>
+<span class="prompt">R1(config-subif)#</span> <span class="cmd">encapsulation dot1Q</span> <span class="val">20</span>
+<span class="prompt">R1(config-subif)#</span> <span class="cmd">ip address</span> <span class="val">192.168.20.1 255.255.255.0</span>
+
+<span class="comment">! Don't forget — enable the physical interface</span>
+<span class="prompt">R1(config)#</span> <span class="cmd">interface</span> <span class="val">gi0/0</span>
+<span class="prompt">R1(config-if)#</span> <span class="cmd">no shutdown</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Quick quiz</div>
+    <div id="quiz-vlans"></div>
+  </div>
+</section>
+
+<!-- ===== STP ===== -->
+<section class="topic-panel" id="topic-stp">
+  <div class="topic-eyebrow">TOPIC 05 — SWITCHING</div>
+  <h2 class="topic-title">Spanning Tree Protocol (STP)</h2>
+  <p class="topic-subtitle">STP prevents switching loops in redundant topologies. Without it, a broadcast would loop forever and crash the network.</p>
+
+  <div class="card">
+    <div class="card-title">Why STP exists</div>
+    <div class="concept">
+      If you connect two switches with two cables (for redundancy), frames can loop endlessly — each switch forwards to the other, which forwards back. STP <strong>blocks one of the paths</strong>, keeping redundancy but preventing loops. If the active path fails, the blocked path opens automatically.
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Port states</div>
+      <table class="data-table">
+        <tr><th>State</th><th>Forwards?</th><th>Learns MACs?</th></tr>
+        <tr><td>Blocking</td><td>No</td><td>No</td></tr>
+        <tr><td>Listening</td><td>No</td><td>No</td></tr>
+        <tr><td>Learning</td><td>No</td><td>Yes</td></tr>
+        <tr><td>Forwarding</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Disabled</td><td>No</td><td>No</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">Port roles</div>
+      <table class="data-table">
+        <tr><th>Role</th><th>Description</th></tr>
+        <tr><td>Root Port</td><td>Best path to root bridge (one per switch)</td></tr>
+        <tr><td>Designated</td><td>Best port on each segment (forwarding)</td></tr>
+        <tr><td>Alternate</td><td>Backup — currently blocked</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">How the root bridge is elected</div>
+    <div class="concept">
+      Every switch starts by claiming it is the root bridge. They exchange <strong>BPDUs</strong> (bridge protocol data units). The switch with the <strong>lowest Bridge ID wins</strong>. Bridge ID = Priority (default 32768) + MAC address.<br><br>
+      <strong>To make a switch the root:</strong> lower its priority with <code style="color:var(--accent);font-family:var(--mono)">spanning-tree vlan 1 priority 4096</code>
+    </div>
+    <div class="code-block">
+<span class="prompt">SW1#</span> <span class="cmd">show spanning-tree</span>
+<span class="prompt">SW1#</span> <span class="cmd">show spanning-tree vlan</span> <span class="val">10</span>
+<span class="comment">! See who the root bridge is and all port states</span>
+    </div>
+  </div>
+
+  <div class="highlight-box"><strong>RSTP (802.1w)</strong> is the modern version. Ports move to forwarding much faster (seconds vs 30–50s for classic STP). In real configs you'll almost always see RSTP. The exam tests both.</div>
+
+  <div class="card">
+    <div class="card-title">Quick quiz</div>
+    <div id="quiz-stp"></div>
+  </div>
+</section>
+
+<!-- ===== ROUTING ===== -->
+<section class="topic-panel" id="topic-routing">
+  <div class="topic-eyebrow">TOPIC 06 — ROUTING</div>
+  <h2 class="topic-title">Static Routing</h2>
+  <p class="topic-subtitle">You manually tell the router where to send traffic. Simple, predictable, zero overhead — but doesn't adapt when links fail.</p>
+
+  <div class="card">
+    <div class="card-title">How a router decides where to send a packet</div>
+    <div class="concept">
+      A router has a routing table — a list of destinations and where to send them. When a packet arrives, the router finds the <strong>longest prefix match</strong> (most specific route). If no match exists, it uses the <strong>default route</strong> (0.0.0.0/0). If there's no default route and no match, the packet is dropped.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Static route syntax</div>
+    <div class="code-block">
+<span class="comment">! ip route [destination network] [mask] [next-hop OR exit-interface]</span>
+
+<span class="comment">! Via next-hop IP (preferred)</span>
+<span class="prompt">R1(config)#</span> <span class="cmd">ip route</span> <span class="val">192.168.2.0 255.255.255.0 10.0.0.2</span>
+
+<span class="comment">! Via exit interface</span>
+<span class="prompt">R1(config)#</span> <span class="cmd">ip route</span> <span class="val">192.168.2.0 255.255.255.0 gi0/1</span>
+
+<span class="comment">! Default route (send everything unknown here)</span>
+<span class="prompt">R1(config)#</span> <span class="cmd">ip route</span> <span class="val">0.0.0.0 0.0.0.0 10.0.0.1</span>
+
+<span class="comment">! Verify routing table</span>
+<span class="prompt">R1#</span> <span class="cmd">show ip route</span>
+<span class="comment">! C = Connected, S = Static, O = OSPF, R = RIP</span>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Route codes in the table</div>
+      <table class="data-table">
+        <tr><th>Code</th><th>Meaning</th></tr>
+        <tr><td>C</td><td>Connected (directly attached)</td></tr>
+        <tr><td>L</td><td>Local (router's own IP)</td></tr>
+        <tr><td>S</td><td>Static</td></tr>
+        <tr><td>O</td><td>OSPF</td></tr>
+        <tr><td>R</td><td>RIP</td></tr>
+        <tr><td>*</td><td>Candidate default route</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">Administrative Distance</div>
+      <table class="data-table">
+        <tr><th>Source</th><th>AD</th></tr>
+        <tr><td>Connected</td><td>0</td></tr>
+        <tr><td>Static</td><td>1</td></tr>
+        <tr><td>OSPF</td><td>110</td></tr>
+        <tr><td>RIP</td><td>120</td></tr>
+        <tr><td>Unknown</td><td>255 (unusable)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>Lower AD wins.</strong> If a router learns about the same network via Static (AD 1) and OSPF (AD 110), it uses the static route. AD is the router's trust level for a route source.</div>
+
+  <div class="card">
+    <div class="card-title">Quick quiz</div>
+    <div id="quiz-routing"></div>
+  </div>
+</section>
+
+<!-- ===== OSPF ===== -->
+<section class="topic-panel" id="topic-ospf">
+  <div class="topic-eyebrow">TOPIC 07 — ROUTING</div>
+  <h2 class="topic-title">OSPF</h2>
+  <p class="topic-subtitle">Open Shortest Path First. A link-state routing protocol — every router builds a complete map of the network and calculates the shortest path itself.</p>
+
+  <div class="card">
+    <div class="card-title">OSPF neighbor states (in order)</div>
+    <div class="ospf-state">
+      <div class="ospf-node">Down</div><div class="ospf-arrow">→</div>
+      <div class="ospf-node">Init</div><div class="ospf-arrow">→</div>
+      <div class="ospf-node">2-Way</div><div class="ospf-arrow">→</div>
+      <div class="ospf-node">ExStart</div><div class="ospf-arrow">→</div>
+      <div class="ospf-node">Exchange</div><div class="ospf-arrow">→</div>
+      <div class="ospf-node">Loading</div><div class="ospf-arrow">→</div>
+      <div class="ospf-node done">Full ✓</div>
+    </div>
+    <div class="concept" style="font-size:13px">
+      You only need to know: <strong>Full</strong> = neighbors are fully formed and exchanging routing info. If you see anything other than Full (or 2-Way on multi-access networks), there's a problem.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Requirements for OSPF neighbors to form</div>
+    <div class="concept" style="font-size:13px">
+      Both routers must match: <strong>Area ID</strong>, <strong>Hello/Dead timers</strong>, <strong>subnet mask</strong>, <strong>authentication</strong> (if used), and <strong>MTU</strong>. Any mismatch = neighbors won't form. This is your troubleshooting checklist.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Configuration</div>
+    <div class="code-block">
+<span class="comment">! Basic OSPF setup</span>
+<span class="prompt">R1(config)#</span> <span class="cmd">router ospf</span> <span class="val">1</span>
+<span class="prompt">R1(config-router)#</span> <span class="cmd">network</span> <span class="val">192.168.1.0 0.0.0.255</span> <span class="cmd">area</span> <span class="val">0</span>
+<span class="prompt">R1(config-router)#</span> <span class="cmd">network</span> <span class="val">10.0.0.0 0.0.0.3</span> <span class="cmd">area</span> <span class="val">0</span>
+
+<span class="comment">! Set router-id manually (best practice)</span>
+<span class="prompt">R1(config-router)#</span> <span class="cmd">router-id</span> <span class="val">1.1.1.1</span>
+
+<span class="comment">! Passive interface (don't send hellos on this interface)</span>
+<span class="prompt">R1(config-router)#</span> <span class="cmd">passive-interface</span> <span class="val">gi0/1</span>
+
+<span class="comment">! Verify</span>
+<span class="prompt">R1#</span> <span class="cmd">show ip ospf neighbor</span>
+<span class="prompt">R1#</span> <span class="cmd">show ip route ospf</span>
+<span class="prompt">R1#</span> <span class="cmd">show ip ospf interface brief</span>
+    </div>
+  </div>
+
+  <div class="highlight-box"><strong>Wildcard mask</strong> is the inverse of the subnet mask. /24 mask = 255.255.255.0, so wildcard = 0.0.0.255. /30 mask = 255.255.255.252, so wildcard = 0.0.0.3. Flip every bit.</div>
+
+  <div class="card">
+    <div class="card-title">Quick quiz</div>
+    <div id="quiz-ospf"></div>
+  </div>
+</section>
+
+<!-- ===== ACL ===== -->
+<section class="topic-panel" id="topic-acl">
+  <div class="topic-eyebrow">TOPIC 08 — SECURITY</div>
+  <h2 class="topic-title">Access Control Lists (ACLs)</h2>
+  <p class="topic-subtitle">ACLs filter traffic on a router interface. They read top to bottom, stop at the first match, and there's an invisible "deny all" at the end.</p>
+
+  <div class="card">
+    <div class="card-title">Standard vs Extended</div>
+    <table class="data-table">
+      <tr><th>Type</th><th>Filters on</th><th>Numbers</th><th>Place near</th></tr>
+      <tr><td>Standard</td><td>Source IP only</td><td>1–99, 1300–1999</td><td>Destination</td></tr>
+      <tr><td>Extended</td><td>Src + Dst IP + Port + Protocol</td><td>100–199, 2000–2699</td><td>Source</td></tr>
+    </table>
+    <div class="tip-box" style="margin-top:12px"><strong>Memory trick:</strong> Standard = Simple (source only), place it near the destination so you don't accidentally block too much. Extended = Exact (everything), place it near the source to stop traffic early.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">ACL builder — generate real commands</div>
+    <div id="acl-builder">
+      <div class="acl-row">
+        <span style="font-size:13px;color:var(--text2)">access-list</span>
+        <input id="acl-num" placeholder="100" style="width:70px">
+        <select id="acl-action"><option>permit</option><option>deny</option></select>
+        <select id="acl-proto"><option>ip</option><option>tcp</option><option>udp</option><option>icmp</option></select>
+        <input id="acl-src" placeholder="192.168.1.0">
+        <input id="acl-srcwild" placeholder="0.0.0.255">
+      </div>
+      <div class="acl-row" id="acl-dst-row">
+        <span style="font-size:13px;color:var(--text2);min-width:100px">destination</span>
+        <input id="acl-dst" placeholder="10.0.0.0">
+        <input id="acl-dstwild" placeholder="0.0.0.255">
+        <select id="acl-port-op" onchange="updateACLBuilder()"><option value="">any port</option><option value="eq">eq (port)</option></select>
+        <input id="acl-port" placeholder="80" style="width:70px;display:none" oninput="updateACLBuilder()">
+      </div>
+      <button class="btn btn-ghost" onclick="updateACLBuilder()" style="margin-top:8px">Generate command</button>
+      <div class="acl-output" id="acl-output">Configure fields above and click Generate</div>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="code-label">Apply to interface</div>
+      <div class="code-block">
+<span class="comment">! Apply inbound (filter traffic coming INTO this interface)</span>
+<span class="prompt">R1(config-if)#</span> <span class="cmd">ip access-group</span> <span class="val">100</span> <span class="cmd">in</span>
+
+<span class="comment">! Apply outbound (filter traffic leaving this interface)</span>
+<span class="prompt">R1(config-if)#</span> <span class="cmd">ip access-group</span> <span class="val">100</span> <span class="cmd">out</span>
+
+<span class="comment">! Verify — see hit counts after sending traffic</span>
+<span class="prompt">R1#</span> <span class="cmd">show access-lists</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Quick quiz</div>
+    <div id="quiz-acl"></div>
+  </div>
+</section>
+
+<!-- ===== NAT ===== -->
+<section class="topic-panel" id="topic-nat">
+  <div class="topic-eyebrow">TOPIC 09 — SERVICES</div>
+  <h2 class="topic-title">NAT & PAT</h2>
+  <p class="topic-subtitle">Network Address Translation converts private IPs to public IPs at the router. Without it, your home devices couldn't reach the internet.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">Types of NAT</div>
+      <table class="data-table">
+        <tr><th>Type</th><th>Maps</th><th>Used for</th></tr>
+        <tr><td>Static NAT</td><td>1 private → 1 public</td><td>Servers</td></tr>
+        <tr><td>Dynamic NAT</td><td>Many private → pool of public</td><td>Users</td></tr>
+        <tr><td>PAT / NAT Overload</td><td>Many private → 1 public (port tracking)</td><td>Home/office</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">Private IP ranges (RFC 1918)</div>
+      <table class="data-table">
+        <tr><th>Range</th><th>Prefix</th></tr>
+        <tr><td>10.0.0.0 – 10.255.255.255</td><td>/8</td></tr>
+        <tr><td>172.16.0.0 – 172.31.255.255</td><td>/12</td></tr>
+        <tr><td>192.168.0.0 – 192.168.255.255</td><td>/16</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">PAT configuration (most common)</div>
+    <div class="code-block">
+<span class="comment">! Step 1: Define what's "inside" (private network)</span>
+<span class="prompt">R1(config)#</span> <span class="cmd">interface</span> <span class="val">gi0/0</span>
+<span class="prompt">R1(config-if)#</span> <span class="cmd">ip nat inside</span>
+
+<span class="comment">! Step 2: Define what's "outside" (toward internet)</span>
+<span class="prompt">R1(config)#</span> <span class="cmd">interface</span> <span class="val">gi0/1</span>
+<span class="prompt">R1(config-if)#</span> <span class="cmd">ip nat outside</span>
+
+<span class="comment">! Step 3: ACL to match inside hosts</span>
+<span class="prompt">R1(config)#</span> <span class="cmd">access-list</span> <span class="val">1 permit 192.168.1.0 0.0.0.255</span>
+
+<span class="comment">! Step 4: Enable PAT using outside interface IP</span>
+<span class="prompt">R1(config)#</span> <span class="cmd">ip nat inside source list</span> <span class="val">1</span> <span class="cmd">interface</span> <span class="val">gi0/1</span> <span class="cmd">overload</span>
+
+<span class="comment">! Verify</span>
+<span class="prompt">R1#</span> <span class="cmd">show ip nat translations</span>
+<span class="prompt">R1#</span> <span class="cmd">show ip nat statistics</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Quick quiz</div>
+    <div id="quiz-nat"></div>
+  </div>
+</section>
+
+<!-- ===== DHCP & DNS ===== -->
+<section class="topic-panel" id="topic-dhcp">
+  <div class="topic-eyebrow">TOPIC 10 — SERVICES</div>
+  <h2 class="topic-title">DHCP & DNS</h2>
+  <p class="topic-subtitle">DHCP hands out IP addresses automatically. DNS translates domain names to IPs. Both are critical services you'll configure on every network.</p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">DHCP DORA process</div>
+      <table class="data-table">
+        <tr><th>Step</th><th>Who sends</th><th>What it says</th></tr>
+        <tr><td>Discover</td><td>Client</td><td>"Is there a DHCP server?"</td></tr>
+        <tr><td>Offer</td><td>Server</td><td>"I'll give you this IP"</td></tr>
+        <tr><td>Request</td><td>Client</td><td>"I'll take that IP"</td></tr>
+        <tr><td>Acknowledge</td><td>Server</td><td>"It's yours"</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="card-title">DHCP config on a Cisco router</div>
+      <div class="code-block" style="font-size:12px;padding:12px">
+<span class="prompt">R1(config)#</span> <span class="cmd">ip dhcp pool</span> <span class="val">LAN</span>
+<span class="prompt">R1(dhcp-config)#</span> <span class="cmd">network</span> <span class="val">192.168.1.0 /24</span>
+<span class="prompt">R1(dhcp-config)#</span> <span class="cmd">default-router</span> <span class="val">192.168.1.1</span>
+<span class="prompt">R1(dhcp-config)#</span> <span class="cmd">dns-server</span> <span class="val">8.8.8.8</span>
+<span class="comment">! Exclude the router's own IP</span>
+<span class="prompt">R1(config)#</span> <span class="cmd">ip dhcp excluded-address</span> <span class="val">192.168.1.1 192.168.1.10</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">DHCP relay — when server is on a different subnet</div>
+    <div class="concept" style="font-size:13px">
+      DHCP Discover is a broadcast — it doesn't cross routers. If your DHCP server is on a different subnet, configure the router interface facing clients with <code style="color:var(--accent);font-family:var(--mono)">ip helper-address</code>. It converts the broadcast to a unicast and forwards it to the DHCP server.
+    </div>
+    <div class="code-block">
+<span class="prompt">R1(config-if)#</span> <span class="cmd">ip helper-address</span> <span class="val">10.0.0.5</span>
+<span class="comment">! 10.0.0.5 = IP of the DHCP server on the other subnet</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Quick quiz</div>
+    <div id="quiz-dhcp"></div>
+  </div>
+</section>
+
+<!-- ===== THE LAB ===== -->
+<section class="topic-panel" id="topic-lab">
+  <div class="topic-eyebrow">THE CAPSTONE</div>
+  <h2 class="topic-title">The One Lab</h2>
+  <p class="topic-subtitle">Build this once from scratch without notes. It forces subnetting, VLANs, trunking, inter-VLAN routing, and ACLs — all wired together. This is worth more than 10 hours of reading.</p>
+
+  <div class="card">
+    <div class="card-title">Topology</div>
+    <div class="code-block" style="line-height:2">
+<span class="comment">
+  [PC1 - VLAN 10]         [PC2 - VLAN 20]
+  10.0.0.66/25            10.0.0.194/25
+        |                       |
+     fa0/1                   fa0/2
+        |                       |
+      [SW1 - access ports]
+        |
+     gi0/1 (TRUNK)
+        |
+     gi0/0 (physical)
+        |
+      [R1]
+     gi0/0.10 → 10.0.0.65/25   (gateway for VLAN 10)
+     gi0/0.20 → 10.0.0.193/25  (gateway for VLAN 20)
+</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Step 1 — Subnet 10.0.0.0/24 into two /25s</div>
+    <div class="concept" style="font-size:13px">
+      Block size for /25 = 128.<br>
+      <strong>Subnet 1:</strong> 10.0.0.0 – 10.0.0.127 → VLAN 10 (Sales)<br>
+      <strong>Subnet 2:</strong> 10.0.0.128 – 10.0.0.255 → VLAN 20 (Engineering)<br><br>
+      Gateways: 10.0.0.1 (or .65) for VLAN 10, 10.0.0.129 (or .193) for VLAN 20.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Step 2 — Switch configuration</div>
+    <div class="code-block">
+<span class="prompt">SW1(config)#</span> <span class="cmd">vlan</span> <span class="val">10</span>
+<span class="prompt">SW1(config-vlan)#</span> <span class="cmd">name</span> <span class="val">SALES</span>
+<span class="prompt">SW1(config)#</span> <span class="cmd">vlan</span> <span class="val">20</span>
+<span class="prompt">SW1(config-vlan)#</span> <span class="cmd">name</span> <span class="val">ENGINEERING</span>
+
+<span class="prompt">SW1(config)#</span> <span class="cmd">interface fa0/1</span>
+<span class="prompt">SW1(config-if)#</span> <span class="cmd">switchport mode access</span>
+<span class="prompt">SW1(config-if)#</span> <span class="cmd">switchport access vlan</span> <span class="val">10</span>
+
+<span class="prompt">SW1(config)#</span> <span class="cmd">interface fa0/2</span>
+<span class="prompt">SW1(config-if)#</span> <span class="cmd">switchport mode access</span>
+<span class="prompt">SW1(config-if)#</span> <span class="cmd">switchport access vlan</span> <span class="val">20</span>
+
+<span class="prompt">SW1(config)#</span> <span class="cmd">interface gi0/1</span>
+<span class="prompt">SW1(config-if)#</span> <span class="cmd">switchport mode trunk</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Step 3 — Router on a stick</div>
+    <div class="code-block">
+<span class="prompt">R1(config)#</span> <span class="cmd">interface gi0/0</span>
+<span class="prompt">R1(config-if)#</span> <span class="cmd">no shutdown</span>
+
+<span class="prompt">R1(config)#</span> <span class="cmd">interface gi0/0.10</span>
+<span class="prompt">R1(config-subif)#</span> <span class="cmd">encapsulation dot1Q</span> <span class="val">10</span>
+<span class="prompt">R1(config-subif)#</span> <span class="cmd">ip address</span> <span class="val">10.0.0.1 255.255.255.128</span>
+
+<span class="prompt">R1(config)#</span> <span class="cmd">interface gi0/0.20</span>
+<span class="prompt">R1(config-subif)#</span> <span class="cmd">encapsulation dot1Q</span> <span class="val">20</span>
+<span class="prompt">R1(config-subif)#</span> <span class="cmd">ip address</span> <span class="val">10.0.0.129 255.255.255.128</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Step 4 — ACL: block VLAN 20 from pinging VLAN 10</div>
+    <div class="code-block">
+<span class="comment">! Block ICMP from VLAN 20 to VLAN 10</span>
+<span class="prompt">R1(config)#</span> <span class="cmd">access-list</span> <span class="val">100 deny icmp 10.0.0.128 0.0.0.127 10.0.0.0 0.0.0.127</span>
+<span class="prompt">R1(config)#</span> <span class="cmd">access-list</span> <span class="val">100 permit ip any any</span>
+
+<span class="comment">! Apply inbound on the VLAN 20 sub-interface</span>
+<span class="prompt">R1(config)#</span> <span class="cmd">interface gi0/0.20</span>
+<span class="prompt">R1(config-subif)#</span> <span class="cmd">ip access-group</span> <span class="val">100</span> <span class="cmd">in</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Step 5 — Verify everything</div>
+    <div class="code-block">
+<span class="comment">! From PC1 (VLAN 10) — both should work</span>
+PC1> <span class="cmd">ping</span> <span class="val">10.0.0.194</span>      <span class="comment">← ping PC2 (should succeed)</span>
+
+<span class="comment">! From PC2 (VLAN 20) — should be blocked</span>
+PC2> <span class="cmd">ping</span> <span class="val">10.0.0.66</span>       <span class="comment">← ping PC1 (should FAIL)</span>
+
+<span class="comment">! On the router</span>
+<span class="prompt">R1#</span> <span class="cmd">show access-lists</span>        <span class="comment">← check hit counters went up</span>
+<span class="prompt">R1#</span> <span class="cmd">show ip route</span>
+<span class="prompt">R1#</span> <span class="cmd">show interfaces gi0/0.10</span>
+
+<span class="comment">! On the switch</span>
+<span class="prompt">SW1#</span> <span class="cmd">show vlan brief</span>
+<span class="prompt">SW1#</span> <span class="cmd">show interfaces trunk</span>
+    </div>
+  </div>
+
+  <div class="tip-box"><strong>The final test:</strong> Tear the whole thing down. Start with a blank config. Rebuild it from memory in under 20 minutes. If you can do that, you understand CCNA topology better than most people who've been studying for months.</div>
+</section>
+
+</main>
+
+<script>
+// ===== NAVIGATION =====
+const visited = new Set();
+
+function showTopic(id) {
+  document.querySelectorAll('.topic-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('topic-' + id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => {
+    if (n.getAttribute('onclick') && n.getAttribute('onclick').includes("'" + id + "'")) n.classList.add('active');
+  });
+  visited.add(id);
+  updateProgress();
+  window.scrollTo(0, 0);
+}
+
+function updateProgress() {
+  const total = 11;
+  const pct = Math.round((visited.size / total) * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+}
+
+visited.add('osi');
+updateProgress();
+
+// ===== OSI LAYERS =====
+const osiData = [
+  { num: 7, name: 'Application', color: '#4F9EFF', desc: 'User-facing protocols', pdu: 'PDU: Data', detail: 'HTTP, HTTPS, DNS, FTP, SMTP, SSH, Telnet. This is where apps talk to the network. When you type a URL, the browser uses HTTP at Layer 7.' },
+  { num: 6, name: 'Presentation', color: '#6B9EFF', desc: 'Encryption, compression, encoding', pdu: 'PDU: Data', detail: 'Formats data for the application — handles encryption (SSL/TLS), compression, and character encoding (ASCII, Unicode). Often merged with Layer 7 in practice.' },
+  { num: 5, name: 'Session', color: '#7F77DD', desc: 'Establishes and manages sessions', pdu: 'PDU: Data', detail: 'Manages connections between applications. Opens, maintains, and closes sessions. NetBIOS, RPC operate here. Often merged with Layer 7 in TCP/IP.' },
+  { num: 4, name: 'Transport', color: '#9B6FCC', desc: 'End-to-end delivery, TCP/UDP', pdu: 'PDU: Segment', detail: 'TCP (reliable, connection-oriented, uses handshake) vs UDP (fast, connectionless, no guarantee). Port numbers live here. "Segment" is the PDU.' },
+  { num: 3, name: 'Network', color: '#C46FBB', desc: 'Routing, IP addressing', pdu: 'PDU: Packet', detail: 'IP addresses, routing, logical addressing. Routers operate at Layer 3. The PDU is called a "packet". This is where routing decisions are made.' },
+  { num: 2, name: 'Data Link', color: '#E24B4A', desc: 'MAC addresses, switches, frames', pdu: 'PDU: Frame', detail: 'MAC addresses, switches, error detection (CRC). Divided into LLC (upper) and MAC (lower) sublayers. Ethernet operates here. The PDU is a "frame".' },
+  { num: 1, name: 'Physical', color: '#F5A742', desc: 'Cables, signals, bits', pdu: 'PDU: Bits', detail: 'Physical transmission — cables, fiber, radio waves, voltages. Hubs and repeaters operate here. No addressing, just raw bits on a wire.' }
+];
+
+const osiContainer = document.getElementById('osi-layers');
+osiData.forEach(l => {
+  const div = document.createElement('div');
+  div.className = 'osi-layer';
+  div.innerHTML = `<div class="osi-num" style="color:${l.color}">${l.num}</div>
+    <div style="flex:1">
+      <div class="osi-name">${l.name}</div>
+      <div class="osi-desc">${l.desc}</div>
+      <div class="osi-pdus">${l.pdu}</div>
+      <div class="osi-detail">${l.detail}</div>
+    </div>`;
+  div.onclick = () => div.classList.toggle('open');
+  osiContainer.appendChild(div);
+});
+
+// ===== SUBNET VISUALIZER =====
+function drawSubnet() {
+  const blockMap = {25:128,26:64,27:32,28:16,29:8,30:4};
+  const maskMap = {25:128,26:192,27:224,28:240,29:248,30:252};
+  const prefix = parseInt(document.getElementById('sn-prefix').value);
+  const ipVal = document.getElementById('sn-ip').value;
+  if (!ipVal) return;
+  const ip = parseInt(ipVal);
+  if (ip < 0 || ip > 255) return;
+  const block = blockMap[prefix];
+  const W = 640, H = 100, pad = 32;
+  const uw = W - pad * 2;
+  function xp(v) { return pad + (v / 255) * uw; }
+  let myNet = 0;
+  for (let s = 0; s < 256; s += block) { if (ip >= s && ip < s + block) { myNet = s; break; } }
+  const myBcast = myNet + block - 1;
+  let rects = '', ticks = '';
+  for (let s = 0; s < 256; s += block) {
+    const x1 = xp(s), x2 = xp(Math.min(s + block - 1, 255));
+    const isMe = s === myNet;
+    rects += `<rect x="${x1.toFixed(1)}" y="28" width="${(x2-x1).toFixed(1)}" height="38" fill="${isMe?'rgba(79,158,255,0.18)':'rgba(42,45,62,0.6)'}" stroke="${isMe?'#4F9EFF':'#2A2D3E'}" stroke-width="${isMe?1.5:0.5}" rx="3"/>`;
+    if (isMe) rects += `<text x="${((x1+x2)/2).toFixed(1)}" y="52" text-anchor="middle" font-size="12" font-family="'JetBrains Mono',monospace" font-weight="500" fill="#4F9EFF">.${s}–.${s+block-1}</text>`;
+    ticks += `<line x1="${x1.toFixed(1)}" y1="66" x2="${x1.toFixed(1)}" y2="72" stroke="#3A3D4E" stroke-width="0.5"/>`;
+    if (block >= 32 || s % 64 === 0) ticks += `<text x="${x1.toFixed(1)}" y="84" text-anchor="middle" font-size="9" font-family="'JetBrains Mono',monospace" fill="#5A5F75">.${s}</text>`;
+  }
+  const ipX = xp(ip);
+  const arrow = `<polygon points="${ipX},28 ${ipX-5},18 ${ipX+5},18" fill="#FF5E5E"/>
+    <line x1="${ipX}" y1="18" x2="${ipX}" y2="8" stroke="#FF5E5E" stroke-width="1.5"/>
+    <text x="${ipX}" y="7" text-anchor="middle" font-size="11" font-family="'JetBrains Mono',monospace" font-weight="600" fill="#FF5E5E">.${ip}</text>`;
+  document.getElementById('sn-svg').innerHTML = `<line x1="${pad}" y1="66" x2="${W-pad}" y2="66" stroke="#2A2D3E" stroke-width="0.5"/>${rects}${ticks}${arrow}`;
+  const mask = `255.255.255.${maskMap[prefix]}`;
+  document.getElementById('sn-answer').innerHTML = [
+    {l:'Subnet mask',v:mask,hi:false},{l:'Block size',v:block,hi:false},
+    {l:'Network address',v:'.'+myNet,hi:true},{l:'First usable',v:'.'+(myNet+1),hi:false},
+    {l:'Last usable',v:'.'+(myBcast-1),hi:false},{l:'Broadcast',v:'.'+myBcast,hi:true},
+    {l:'Next subnet',v:'.'+(myBcast+1),hi:false},{l:'Usable hosts',v:(block-2),hi:false}
+  ].map(c=>`<div class="sn-cell ${c.hi?'hl':''}"><div class="cl">${c.l}</div><div class="cv">${c.v}</div></div>`).join('');
+}
+drawSubnet();
+
+// ===== PACKET JOURNEY =====
+const packetStepsData = [
+  { title: 'PC-A checks: same network?', body: 'PC-A (192.168.1.10/24) wants to reach PC-B (192.168.2.20/24). It ANDs its IP with the mask. The result is different — different network. So it must send to the <strong style="color:var(--accent)">default gateway</strong> (the router).' },
+  { title: 'ARP for the gateway', body: 'PC-A knows the gateway IP (192.168.1.1) but not its MAC. It sends an <span class="tag tag-l2">L2</span> ARP broadcast: <em>"Who has 192.168.1.1?"</em> The router replies with its MAC. PC-A caches this.' },
+  { title: 'Frame goes to the switch', body: 'PC-A sends a frame with: <span class="tag tag-l3">Dst IP: 192.168.2.20</span> <span class="tag tag-l2">Dst MAC: Router MAC</span>. The switch looks up the MAC table, finds the router on a port, and forwards it out.' },
+  { title: 'Router receives and strips L2', body: 'Router receives the frame, strips off the Ethernet header. It looks at the <span class="tag tag-l3">IP destination: 192.168.2.20</span>. It checks its routing table. It has a route via interface gi0/1.' },
+  { title: 'Router ARP for PC-B', body: 'Router knows PC-B is on the 192.168.2.0/24 network via gi0/1. But it doesn\'t have PC-B\'s MAC. It ARPs on that interface: <em>"Who has 192.168.2.20?"</em> PC-B responds.' },
+  { title: 'Router builds new frame and forwards', body: 'Router builds a NEW frame: <span class="tag tag-l3">Dst IP: 192.168.2.20</span> (unchanged) <span class="tag tag-l2">Dst MAC: PC-B\'s MAC</span> (NEW). Source MAC = router\'s gi0/1 MAC. Sends it out.' },
+  { title: 'PC-B receives', body: 'PC-B sees its own MAC address in the frame. It accepts it, strips the Ethernet header, sees its own IP in the packet, passes to the application. <span class="tag tag-green">Delivery complete.</span>' }
+];
+
+const stepsContainer = document.getElementById('packet-steps');
+packetStepsData.forEach((s, i) => {
+  const div = document.createElement('div');
+  div.className = 'packet-step';
+  div.innerHTML = `<div class="step-badge">${i+1}</div><div class="step-content"><div class="step-title">${s.title}</div><div class="step-body">${s.body}</div></div>`;
+  div.onclick = () => { div.classList.toggle('active'); };
+  stepsContainer.appendChild(div);
+});
+
+// ===== VLAN PORTS =====
+const portStates = {};
+const ports = ['fa0/1','fa0/2','fa0/3','fa0/4','fa0/5','fa0/6','fa0/7','fa0/8','gi0/1'];
+const vlanPortContainer = document.getElementById('vlan-ports');
+ports.forEach(p => {
+  portStates[p] = 'unassigned';
+  const div = document.createElement('div');
+  div.className = 'vlan-port';
+  div.id = 'port-' + p;
+  div.innerHTML = `<div style="font-size:10px;color:var(--text3);margin-bottom:2px">${p}</div><div id="pstate-${p}">—</div>`;
+  div.onclick = () => cyclePort(p);
+  vlanPortContainer.appendChild(div);
+});
+
+function cyclePort(p) {
+  const cycle = ['unassigned', 'v10', 'v20', ...(p.startsWith('gi') ? ['trunk'] : [])];
+  const idx = cycle.indexOf(portStates[p]);
+  portStates[p] = cycle[(idx + 1) % cycle.length];
+  const el = document.getElementById('port-' + p);
+  const stateEl = document.getElementById('pstate-' + p);
+  el.className = 'vlan-port ' + (portStates[p] !== 'unassigned' ? portStates[p] : '');
+  stateEl.textContent = portStates[p] === 'unassigned' ? '—' : portStates[p] === 'v10' ? 'VLAN 10' : portStates[p] === 'v20' ? 'VLAN 20' : 'TRUNK';
+  updateVlanCommands();
+}
+
+function updateVlanCommands() {
+  let cmds = [];
+  Object.entries(portStates).forEach(([p, s]) => {
+    if (s === 'v10') cmds.push(`<span class="cmd">interface ${p}</span>\n  <span class="cmd">switchport mode access</span>\n  <span class="cmd">switchport access vlan</span> <span class="val">10</span>`);
+    if (s === 'v20') cmds.push(`<span class="cmd">interface ${p}</span>\n  <span class="cmd">switchport mode access</span>\n  <span class="cmd">switchport access vlan</span> <span class="val">20</span>`);
+    if (s === 'trunk') cmds.push(`<span class="cmd">interface ${p}</span>\n  <span class="cmd">switchport mode trunk</span>`);
+  });
+  document.getElementById('vlan-commands').innerHTML = cmds.length ? `<div class="code-label">Generated commands</div><div class="code-block">${cmds.join('\n!\n')}</div>` : '';
+}
+
+// ===== ACL BUILDER =====
+function updateACLBuilder() {
+  const num = document.getElementById('acl-num').value || '100';
+  const action = document.getElementById('acl-action').value;
+  const proto = document.getElementById('acl-proto').value;
+  const src = document.getElementById('acl-src').value || 'any';
+  const srcw = document.getElementById('acl-srcwild').value;
+  const dst = document.getElementById('acl-dst').value || 'any';
+  const dstw = document.getElementById('acl-dstwild').value;
+  const portOp = document.getElementById('acl-port-op').value;
+  const port = document.getElementById('acl-port').value;
+  document.getElementById('acl-port').style.display = portOp ? 'inline-block' : 'none';
+  let cmd = `access-list ${num} ${action} ${proto} `;
+  cmd += src === 'any' ? 'any ' : `${src} ${srcw || '0.0.0.255'} `;
+  cmd += dst === 'any' ? 'any' : `${dst} ${dstw || '0.0.0.255'}`;
+  if (portOp && port) cmd += ` ${portOp} ${port}`;
+  document.getElementById('acl-output').textContent = cmd;
+}
+
+document.getElementById('acl-num').addEventListener('input', updateACLBuilder);
+document.getElementById('acl-action').addEventListener('change', updateACLBuilder);
+document.getElementById('acl-proto').addEventListener('change', updateACLBuilder);
+document.getElementById('acl-src').addEventListener('input', updateACLBuilder);
+document.getElementById('acl-srcwild').addEventListener('input', updateACLBuilder);
+document.getElementById('acl-dst').addEventListener('input', updateACLBuilder);
+document.getElementById('acl-dstwild').addEventListener('input', updateACLBuilder);
+document.getElementById('acl-port-op').addEventListener('change', updateACLBuilder);
+
+// ===== QUIZZES =====
+const quizzes = {
+  osi: [
+    { q: 'A packet is the PDU at which OSI layer?', opts: ['Layer 2', 'Layer 3', 'Layer 4', 'Layer 7'], ans: 1, exp: 'Layer 3 (Network) uses packets. Layer 2 uses frames, Layer 4 uses segments.' },
+    { q: 'Which device operates at Layer 2?', opts: ['Router', 'Switch', 'Firewall', 'Load balancer'], ans: 1, exp: 'Switches operate at Layer 2 using MAC addresses. Routers operate at Layer 3.' }
+  ],
+  subnet: [
+    { q: 'What is the block size for a /27?', opts: ['16', '32', '64', '128'], ans: 1, exp: '/27 → mask octet = 224 → 256 − 224 = 32.' },
+    { q: 'What subnet does 192.168.1.100/26 belong to?', opts: ['192.168.1.0', '192.168.1.64', '192.168.1.96', '192.168.1.128'], ans: 1, exp: 'Block size = 64. Subnets: .0, .64, .128. 100 is between 64 and 128, so subnet is .64.' }
+  ],
+  packets: [
+    { q: 'What changes at every router hop?', opts: ['Destination IP', 'Source IP', 'Destination MAC', 'Source port'], ans: 2, exp: 'The destination MAC changes at every hop — it always points to the next device. The destination IP stays the same all the way to the destination.' },
+    { q: 'What protocol resolves IP to MAC?', opts: ['DNS', 'DHCP', 'ARP', 'ICMP'], ans: 2, exp: 'ARP (Address Resolution Protocol) resolves IP addresses to MAC addresses.' }
+  ],
+  vlans: [
+    { q: 'Which port type carries multiple VLANs?', opts: ['Access port', 'Trunk port', 'Routed port', 'Native port'], ans: 1, exp: 'A trunk port carries multiple VLANs between switches using 802.1Q tagging.' },
+    { q: 'What command verifies VLANs on a switch?', opts: ['show ip route', 'show vlan brief', 'show interfaces', 'show running-config'], ans: 1, exp: '"show vlan brief" shows all VLANs and which ports belong to each.' }
+  ],
+  stp: [
+    { q: 'What determines the STP root bridge?', opts: ['Highest MAC address', 'Lowest Bridge ID', 'Highest priority', 'Most ports'], ans: 1, exp: 'The switch with the lowest Bridge ID (priority + MAC) becomes the root bridge.' },
+    { q: 'What does a port in "blocking" state do?', opts: ['Forwards and learns MACs', 'Only learns MACs', 'Nothing — no forwarding, no learning', 'Only forwards'], ans: 2, exp: 'A blocking port does neither — it receives BPDUs but does not forward frames or learn MACs.' }
+  ],
+  routing: [
+    { q: 'What is the Administrative Distance of OSPF?', opts: ['1', '90', '110', '120'], ans: 2, exp: 'OSPF has AD 110. Lower is more trusted: Connected=0, Static=1, OSPF=110, RIP=120.' },
+    { q: 'What does a router do with a packet that has no matching route?', opts: ['Sends it back to source', 'Drops it', 'Floods it', 'Holds it'], ans: 1, exp: 'If there is no matching route and no default route, the packet is silently dropped.' }
+  ],
+  ospf: [
+    { q: 'What neighbor state means OSPF is fully working?', opts: ['2-Way', 'Exchange', 'Full', 'Init'], ans: 2, exp: '"Full" means the two routers have exchanged their complete link-state databases.' },
+    { q: 'What is the wildcard mask for /24?', opts: ['255.255.255.0', '0.0.0.255', '255.0.0.0', '0.0.255.255'], ans: 1, exp: 'Wildcard mask is the inverse of the subnet mask. /24 = 255.255.255.0, so wildcard = 0.0.0.255.' }
+  ],
+  acl: [
+    { q: 'Where should you place a standard ACL?', opts: ['Near the source', 'Near the destination', 'In the middle', 'On the server'], ans: 1, exp: 'Standard ACLs only filter by source IP, so place them near the destination to avoid accidentally blocking traffic to other networks.' },
+    { q: 'What happens if no ACL rule matches?', opts: ['Traffic is permitted', 'Traffic is logged', 'Traffic is dropped (implicit deny)', 'A prompt appears'], ans: 2, exp: 'There is an invisible "deny all" at the end of every ACL. If nothing matches, the packet is dropped.' }
+  ],
+  nat: [
+    { q: 'Which NAT type maps many private IPs to one public IP using port tracking?', opts: ['Static NAT', 'Dynamic NAT', 'PAT / NAT Overload', 'Double NAT'], ans: 2, exp: 'PAT (Port Address Translation), also called NAT Overload, uses unique port numbers to track connections from many inside hosts sharing one public IP.' },
+    { q: 'Which IP range is private (RFC 1918)?', opts: ['8.8.8.0/24', '172.16.0.0/12', '1.1.1.0/24', '216.58.0.0/16'], ans: 1, exp: '172.16.0.0/12 is one of three RFC 1918 private ranges. The others are 10.0.0.0/8 and 192.168.0.0/16.' }
+  ],
+  dhcp: [
+    { q: 'What does the "O" in DORA stand for?', opts: ['Order', 'Offer', 'Override', 'Open'], ans: 1, exp: 'DORA = Discover, Offer, Request, Acknowledge. The server Offers an IP after receiving a client\'s Discover.' },
+    { q: 'What command forwards DHCP broadcasts to a server on another subnet?', opts: ['ip dhcp relay', 'ip helper-address', 'ip forward-protocol', 'ip dhcp proxy'], ans: 1, exp: '"ip helper-address [server-ip]" configured on the router interface converts DHCP broadcasts to unicasts directed at the DHCP server.' }
+  ]
+};
+
+function buildQuiz(topic) {
+  const container = document.getElementById('quiz-' + topic);
+  if (!container) return;
+  const q = quizzes[topic];
+  if (!q) return;
+  const idx = Math.floor(Math.random() * q.length);
+  const item = q[idx];
+  let answered = false;
+  container.innerHTML = `
+    <div class="quiz-q-text">${item.q}</div>
+    <div class="quiz-options">${item.opts.map((o,i)=>`<div class="quiz-option" data-i="${i}" onclick="answerQuiz(this,${i},${item.ans},'${topic}','${item.exp.replace(/'/g,"\\'")}')"><span style="font-family:var(--mono);font-size:12px;color:var(--text3);min-width:20px">${String.fromCharCode(65+i)}.</span>${o}</div>`).join('')}</div>
+    <div class="quiz-feedback" id="qfb-${topic}"></div>
+    <button class="btn btn-ghost" onclick="buildQuiz('${topic}')" style="font-size:13px">New question</button>`;
+}
+
+function answerQuiz(el, chosen, correct, topic, exp) {
+  document.querySelectorAll(`#quiz-${topic} .quiz-option`).forEach(o => o.style.pointerEvents = 'none');
+  el.classList.add(chosen === correct ? 'correct' : 'wrong');
+  if (chosen !== correct) document.querySelectorAll(`#quiz-${topic} .quiz-option`)[correct].classList.add('correct');
+  const fb = document.getElementById('qfb-' + topic);
+  fb.className = 'quiz-feedback show ' + (chosen === correct ? 'ok' : 'bad');
+  fb.textContent = (chosen === correct ? '✓ Correct! ' : '✗ Not quite. ') + exp;
+}
+
+Object.keys(quizzes).forEach(t => buildQuiz(t));
+</script>
+</body>
+</html>
